@@ -3753,7 +3753,7 @@ with the special `at` between two strings.
 For example:
 
 ```scala
-resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+resolvers += "sonatype-central-maven-snapshots" at "https://central.sonatype.com/repository/maven-snapshots"
 ```
 
 The `resolvers` key is defined in
@@ -14268,7 +14268,7 @@ libraryDependencies ++= Seq(
     "org.specs" % "specs" % "1.6.1"
 )
 
-resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+resolvers += "sonatype-central-maven-snapshots" at "https://central.sonatype.com/repository/maven-snapshots"
 ```
 
 sbt can search your local Maven repository if you add it as a
@@ -14289,11 +14289,11 @@ control over repositories, set `externalResolvers` directly. To only
 specify repositories in addition to the usual defaults, configure
 `resolvers`.
 
-For example, to use the Sonatype OSS Snapshots repository in addition to
+For example, to use the Sonatype Central snapshots repository in addition to
 the default repositories,
 
 ```scala
-resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+resolvers += Resolver.sonatypeCentralSnapshots
 ```
 
 To use the local repository, but not the Maven Central repository:
@@ -15125,7 +15125,7 @@ Resolvers for Maven repositories are added as follows:
 
 ```scala
 resolvers +=
-  "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+  "sonatype-central-maven-snapshots" at "https://central.sonatype.com/repository/maven-snapshots"
 ```
 
 This is the most common kind of user-defined resolvers. The rest of this
@@ -15154,7 +15154,7 @@ A few predefined repositories are available and are listed below
     <https://repo1.maven.org/maven2/> and is included by default
 -   `JavaNet2Repository` This is the java.net Maven2 Repository at
     <https://maven.java.net/content/repositories/public/>
--   `Resolver.sonatypeOssRepos("public")` (or "snapshots", "staging", "releases") This is Sonatype OSS Maven Repository at
+-   `Resolver.sonatypeCentralSnapshots` This is the Sonatype Central snapshots repo at <https://central.sonatype.com/repository/maven-snapshots>
     <https://oss.sonatype.org/content/repositories/public>, <https://s01.oss.sonatype.org/content/repositories>
 -   `Resolver.typesafeRepo("releases")` (or "snapshots") This is Typesafe Repository at
     <https://repo.typesafe.com/typesafe/releases>

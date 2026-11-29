@@ -117,7 +117,7 @@ documentation for details.
     &quot;org.specs&quot; % &quot;specs&quot; % &quot;1.6.1&quot;
 )
 
-resolvers += &quot;Sonatype OSS Snapshots&quot; at &quot;https://oss.sonatype.org/content/repositories/snapshots&quot;
+resolvers += &quot;sonatype-central-maven-snapshots&quot; at &quot;https://central.sonatype.com/repository/maven-snapshots&quot;
 </code></pre><p>sbt can search your local Maven repository if you add it as a
 repository:
 </p><pre><code class="prettyprint lang-scala">resolvers += &quot;Local Maven Repository&quot; at &quot;file://&quot;+Path.userHome.absolutePath+&quot;/.m2/repository&quot;
@@ -128,9 +128,9 @@ and the local Ivy repository) to form <code>externalResolvers</code>. To have mo
 control over repositories, set <code>externalResolvers</code> directly. To only
 specify repositories in addition to the usual defaults, configure
 <code>resolvers</code>.
-</p><p>For example, to use the Sonatype OSS Snapshots repository in addition to
+</p><p>For example, to use the Sonatype Central snapshots repository in addition to
 the default repositories,
-</p><pre><code class="prettyprint lang-scala">resolvers += &quot;Sonatype OSS Snapshots&quot; at &quot;https://oss.sonatype.org/content/repositories/snapshots&quot;
+</p><pre><code class="prettyprint lang-scala">resolvers += Resolver.sonatypeCentralSnapshots
 </code></pre><p>To use the local repository, but not the Maven Central repository:
 </p><pre><code class="prettyprint lang-scala">externalResolvers := Resolver.combineDefaultResolvers(resolvers.value.toVector, mavenCentral = false)
 </code></pre><h5 id="Override+all+resolvers+for+all+builds">Override all resolvers for all builds<a href="#Override+all+resolvers+for+all+builds" class="header-link"><span class="header-link-content">&nbsp;</span></a></h5><p>The repositories used to retrieve sbt, Scala, plugins, and application

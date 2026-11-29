@@ -2362,7 +2362,7 @@ repositories, you’ll have to add a <em>resolver</em> to help Ivy find it.
 </p><pre><code class="prettyprint lang-scala">resolvers += name at location
 </code></pre><p>with the special <code>at</code> between two strings.
 </p><p>For example:
-</p><pre><code class="prettyprint lang-scala">resolvers += &quot;Sonatype OSS Snapshots&quot; at &quot;https://oss.sonatype.org/content/repositories/snapshots&quot;
+</p><pre><code class="prettyprint lang-scala">resolvers += &quot;sonatype-central-maven-snapshots&quot; at &quot;https://central.sonatype.com/repository/maven-snapshots&quot;
 </code></pre><p>The <code>resolvers</code> key is defined in
 <a href="../api/sbt/Keys$.html#resolvers:sbt.SettingKey[Seq[sbt.librarymanagement.Resolver]]">Keys</a> like this:
 </p><pre><code class="prettyprint lang-scala">val resolvers = settingKey[Seq[Resolver]](&quot;The user-defined additional resolvers for automatically managed dependencies.&quot;)
@@ -8871,7 +8871,7 @@ documentation for details.
     &quot;org.specs&quot; % &quot;specs&quot; % &quot;1.6.1&quot;
 )
 
-resolvers += &quot;Sonatype OSS Snapshots&quot; at &quot;https://oss.sonatype.org/content/repositories/snapshots&quot;
+resolvers += &quot;sonatype-central-maven-snapshots&quot; at &quot;https://central.sonatype.com/repository/maven-snapshots&quot;
 </code></pre><p>sbt can search your local Maven repository if you add it as a
 repository:
 </p><pre><code class="prettyprint lang-scala">resolvers += &quot;Local Maven Repository&quot; at &quot;file://&quot;+Path.userHome.absolutePath+&quot;/.m2/repository&quot;
@@ -8882,9 +8882,9 @@ and the local Ivy repository) to form <code>externalResolvers</code>. To have mo
 control over repositories, set <code>externalResolvers</code> directly. To only
 specify repositories in addition to the usual defaults, configure
 <code>resolvers</code>.
-</p><p>For example, to use the Sonatype OSS Snapshots repository in addition to
+</p><p>For example, to use the Sonatype Central snapshots repository in addition to
 the default repositories,
-</p><pre><code class="prettyprint lang-scala">resolvers += &quot;Sonatype OSS Snapshots&quot; at &quot;https://oss.sonatype.org/content/repositories/snapshots&quot;
+</p><pre><code class="prettyprint lang-scala">resolvers += Resolver.sonatypeCentralSnapshots
 </code></pre><p>To use the local repository, but not the Maven Central repository:
 </p><pre><code class="prettyprint lang-scala">externalResolvers := Resolver.combineDefaultResolvers(resolvers.value.toVector, mavenCentral = false)
 </code></pre><h5 id="Override+all+resolvers+for+all+builds">Override all resolvers for all builds<a href="#Override+all+resolvers+for+all+builds" class="header-link"><span class="header-link-content">&nbsp;</span></a></h5><p>The repositories used to retrieve sbt, Scala, plugins, and application
@@ -9339,7 +9339,7 @@ repositories:
 <tr><td><code>Some("strict")</code></td><td>Requires exact match of version</td></tr>
 </table><h2 id="Resolvers">Resolvers<a href="#Resolvers" class="header-link"><span class="header-link-content">&nbsp;</span></a></h2><h3 id="Maven+resolvers">Maven resolvers<a href="#Maven+resolvers" class="header-link"><span class="header-link-content">&nbsp;</span></a></h3><p>Resolvers for Maven repositories are added as follows:
 </p><pre><code class="prettyprint lang-scala">resolvers +=
-  &quot;Sonatype OSS Snapshots&quot; at &quot;https://oss.sonatype.org/content/repositories/snapshots&quot;
+  &quot;sonatype-central-maven-snapshots&quot; at &quot;https://central.sonatype.com/repository/maven-snapshots&quot;
 </code></pre><p>This is the most common kind of user-defined resolvers. The rest of this
 page describes how to define other types of repositories.
 </p><h3 id="Local+Maven+resolvers">Local Maven resolvers<a href="#Local+Maven+resolvers" class="header-link"><span class="header-link-content">&nbsp;</span></a></h3><p>Following adds a resolver to the Maven local repository:
@@ -9352,7 +9352,7 @@ page describes how to define other types of repositories.
 <a href="https://repo1.maven.org/maven2/">https://repo1.maven.org/maven2/</a> and is included by default
 </li><li><code>JavaNet2Repository</code> This is the java.net Maven2 Repository at
 <a href="https://maven.java.net/content/repositories/public/">https://maven.java.net/content/repositories/public/</a>
-</li><li><code>Resolver.sonatypeOssRepos(&quot;public&quot;)</code> (or “snapshots”, “staging”, “releases”) This is Sonatype OSS Maven Repository at
+</li><li><code>Resolver.sonatypeCentralSnapshots</code> This is the Sonatype Central snapshots repo at <a href="https://central.sonatype.com/repository/maven-snapshots">https://central.sonatype.com/repository/maven-snapshots</a>
 <a href="https://oss.sonatype.org/content/repositories/public">https://oss.sonatype.org/content/repositories/public</a>, <a href="https://s01.oss.sonatype.org/content/repositories">https://s01.oss.sonatype.org/content/repositories</a>
 </li><li><code>Resolver.typesafeRepo(&quot;releases&quot;)</code> (or “snapshots”) This is Typesafe Repository at
 <a href="https://repo.typesafe.com/typesafe/releases">https://repo.typesafe.com/typesafe/releases</a>
