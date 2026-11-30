@@ -319,7 +319,7 @@ the strict check (often for <code>scala-xml</code>), you can write this in <code
     "org.specs" % "specs" % "1.6.1"
 )
 
-resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+resolvers += "sonatype-central-maven-snapshots" at "https://central.sonatype.com/repository/maven-snapshots"
 </code></pre>
 <p>sbt can search your local Maven repository if you add it as a
 repository:</p>
@@ -335,9 +335,9 @@ and the local Ivy repository) to form <code>externalResolvers</code>. To have mo
 control over repositories, set <code>externalResolvers</code> directly. To only
 specify repositories in addition to the usual defaults, configure
 <code>resolvers</code>.</p>
-<p>For example, to use the Sonatype OSS Snapshots repository in addition to
+<p>For example, to use the Sonatype Central snapshots repository in addition to
 the default repositories,</p>
-<pre><code class="language-scala">resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+<pre><code class="language-scala">resolvers += Resolver.sonatypeCentralSnapshots
 </code></pre>
 <p>To use the local repository, but not the Maven Central repository:</p>
 <pre><code class="language-scala">externalResolvers := Resolver.combineDefaultResolvers(resolvers.value.toVector, mavenCentral = false)

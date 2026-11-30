@@ -307,7 +307,7 @@ versionScheme := Some(VersionScheme.EarlySemVer)
     "org.specs" % "specs" % "1.6.1"
 )
 
-resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+resolvers += "sonatype-central-maven-snapshots" at "https://central.sonatype.com/repository/maven-snapshots"
 </code></pre>
 <p>若您将本地 Maven 仓库添加为仓库，sbt 可搜索该仓库：</p>
 <pre><code class="language-scala">resolvers += Resolver.mavenLocal
@@ -317,8 +317,8 @@ See [Resolvers][Resolvers] for details on defining other types of repositories.
 -->
 <h4 id="覆盖默认解析器"><a class="header" href="#覆盖默认解析器">覆盖默认解析器</a></h4>
 <p><code>resolvers</code> 配置额外的内联用户解析器。默认情况下，<code>sbt</code> 将这些解析器与默认仓库（Maven Central 和本地 Ivy 仓库）组合形成 <code>externalResolvers</code>。要更精细控制仓库，直接设置 <code>externalResolvers</code>。若仅需在常规默认之外指定仓库，则配置 <code>resolvers</code>。</p>
-<p>例如，在默认仓库之外使用 Sonatype OSS Snapshots 仓库：</p>
-<pre><code class="language-scala">resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+<p>例如，在默认仓库之外使用 Sonatype Central snapshots 仓库：</p>
+<pre><code class="language-scala">resolvers += Resolver.sonatypeCentralSnapshots
 </code></pre>
 <p>要使用本地仓库但不使用 Maven Central 仓库：</p>
 <pre><code class="language-scala">externalResolvers := Resolver.combineDefaultResolvers(resolvers.value.toVector, mavenCentral = false)

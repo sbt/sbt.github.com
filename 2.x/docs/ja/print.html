@@ -248,13 +248,13 @@ sdk install sbt
 </code></pre>
 <h3 id="ユニバーサルパッケージ"><a class="header" href="#ユニバーサルパッケージ">ユニバーサル・パッケージ</a></h3>
 <ul>
-<li><a href="https://github.com/sbt/sbt/releases/download/v2.1.1/sbt-2.1.1.zip">sbt-2.1.1.zip</a></li>
-<li><a href="https://github.com/sbt/sbt/releases/download/v2.1.1/sbt-2.1.1.tgz">sbt-2.1.1.tgz</a></li>
-<li><a href="https://github.com/sbt/sbt/releases/download/v2.1.1/sbt-2.1.1.msi">sbt-2.1.1.msi</a></li>
+<li><a href="https://github.com/sbt/sbt/releases/download/v2.1.2/sbt-2.1.2.zip">sbt-2.1.2.zip</a></li>
+<li><a href="https://github.com/sbt/sbt/releases/download/v2.1.2/sbt-2.1.2.tgz">sbt-2.1.2.tgz</a></li>
+<li><a href="https://github.com/sbt/sbt/releases/download/v2.1.2/sbt-2.1.2.msi">sbt-2.1.2.msi</a></li>
 </ul>
 <h2 id="sbt-runner-の確認"><a class="header" href="#sbt-runner-の確認">sbt runner の確認</a></h2>
 <pre><code class="language-bash">sbt --script-version
-# 2.1.1
+# 2.1.2
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="例題でみる-sbt"><a class="header" href="#例題でみる-sbt">例題でみる sbt</a></h1>
 <p>このページは、 <a href="Setup.html">sbt runner をインストール</a>したことを前提とする。</p>
@@ -264,11 +264,11 @@ sdk install sbt
 cd foo-build
 touch build.sbt
 mkdir project
-echo "sbt.version=2.1.1" &gt; project/build.properties
+echo "sbt.version=2.1.2" &gt; project/build.properties
 </code></pre>
 <h3 id="sbt-シェルを起ち上げる"><a class="header" href="#sbt-シェルを起ち上げる">sbt シェルを起ち上げる</a></h3>
 <pre><code class="language-bash">$ sbt
-[info] welcome to sbt 2.1.1 (Azul Systems, Inc. Java)
+[info] welcome to sbt 2.1.2 (Azul Systems, Inc. Java)
 ....
 [info] started sbt server
 sbt:foo-build&gt;
@@ -874,7 +874,7 @@ $ sbt new scala/scala3.g8
 <p>sbt のビルドは、「<code>sbt</code> という名前のシェルスクリプト」によって実行され、このスクリプトは sbt runner と呼ばれる。</p>
 <h3 id="projectbuildproperties-による-sbt-バージョンの指定"><a class="header" href="#projectbuildproperties-による-sbt-バージョンの指定">project/build.properties による sbt バージョンの指定</a></h3>
 <p>sbt runner は、そのサブコンポーネントである sbt launcher を実行し、sbt launcher は <code>project/build.properties</code> を読み込んで、そのビルドに使われる sbt のバージョンを決定し、キャッシュに無ければ sbt 本体をダウンロードする:</p>
-<pre><code>sbt.version=2.1.1
+<pre><code>sbt.version=2.1.2
 </code></pre>
 <p>これは、つまり</p>
 <ul>
@@ -1871,7 +1871,7 @@ lazy val plugin = (project in file("plugin"))
     (pluginCrossBuild / sbtVersion) := {
       scalaBinaryVersion.value match {
         case "2.12" =&gt; "1.5.8"
-        case _      =&gt; "2.1.1"
+        case _      =&gt; "2.1.2"
       }
     },
   )
@@ -2211,7 +2211,7 @@ sbt:demo&gt; show someKey
 </ul>
 </li>
 </ul>
-<pre><code>sbt.version=2.1.1
+<pre><code>sbt.version=2.1.2
 </code></pre>
 <p>この機構によってビルドを特定のバージョンの sbt に設置することができ、プロジェクトで作業する人全員が、マシンにインストールされた sbt runner に関わらず同一のビルド意味論を共有できるようになる。</p>
 <p>このような分割があるため、機能の一部は sbt runner や sbtn のレベルで実装され、その他の機能は sbt server レベルで実装される。</p>
@@ -2526,7 +2526,7 @@ versionScheme := Some(VersionScheme.EarlySemVer)
     "org.specs" % "specs" % "1.6.1"
 )
 
-resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+resolvers += "sonatype-central-maven-snapshots" at "https://central.sonatype.com/repository/maven-snapshots"
 </code></pre>
 <p>リポジトリとして追加すれば、sbt はローカルの Maven リポジトリを検索できる:</p>
 <pre><code class="language-scala">resolvers += Resolver.mavenLocal
@@ -2536,8 +2536,8 @@ See [Resolvers][Resolvers] for details on defining other types of repositories.
 -->
 <h4 id="デフォルトのリゾルバを上書きする"><a class="header" href="#デフォルトのリゾルバを上書きする">デフォルトのリゾルバを上書きする</a></h4>
 <p><code>resolvers</code> は追加のインラインユーザーリゾルバを設定する。デフォルトでは、<code>sbt</code> はこれらのリゾルバとデフォルトリポジトリ（Maven Central とローカル Ivy リポジトリ）を組み合わせて <code>externalResolvers</code> を形成する。リポジトリをより細かく制御するには、<code>externalResolvers</code> を直接設定する。通常のデフォルトに加えてリポジトリを指定するだけの場合は、<code>resolvers</code> を設定する。</p>
-<p>例えば、デフォルトのリポジトリに加えて Sonatype OSS Snapshots リポジトリを使用するには、</p>
-<pre><code class="language-scala">resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+<p>例えば、デフォルトのリポジトリに加えて Sonatype Central snapshots リポジトリを使用するには、</p>
+<pre><code class="language-scala">resolvers += Resolver.sonatypeCentralSnapshots
 </code></pre>
 <p>ローカルリポジトリを使用し、Maven Central は使用しない場合:</p>
 <pre><code class="language-scala">externalResolvers := Resolver.combineDefaultResolvers(resolvers.value.toVector, mavenCentral = false)
@@ -4546,10 +4546,10 @@ Def.setting {
         token(state.remainingCommands.size.toString) )
 }
 </code></pre>
-<p>この Parser 定義は <code>(String,String)</code> 型の値を生成する。定義した入力構文は柔軟ではない。デモンストレーションである。パースが成功すると以下のいずれかの値を生成する（現在の Scala バージョンが 3.9.0、sbt バージョンが 2.1.1、実行待ちコマンドが 3 つの場合）:</p>
+<p>この Parser 定義は <code>(String,String)</code> 型の値を生成する。定義した入力構文は柔軟ではない。デモンストレーションである。パースが成功すると以下のいずれかの値を生成する（現在の Scala バージョンが 3.9.0、sbt バージョンが 2.1.2、実行待ちコマンドが 3 つの場合）:</p>
 <ul>
 <li>(scala,3.9.0)</li>
-<li>(sbt,2.1.1)</li>
+<li>(sbt,2.1.2)</li>
 <li>(commands,3)</li>
 </ul>
 <p>プロジェクトの現在の Scala と sbt のバージョンにアクセスできたのは、それらがセッティングだからである。タスクはパーサーの定義に使用できない。</p>
@@ -5813,7 +5813,7 @@ your plugin to the list.</p>
 </li>
 <li>
 <p><code>hello_scala/</code> の下に <code>project/</code> ディレクトリを作成し、<code>project/build.properties</code> を次の内容で作成する:</p>
-<pre><code>sbt.version=2.1.1
+<pre><code>sbt.version=2.1.2
 </code></pre>
 </li>
 <li>

@@ -307,7 +307,7 @@ versionScheme := Some(VersionScheme.EarlySemVer)
     "org.specs" % "specs" % "1.6.1"
 )
 
-resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+resolvers += "sonatype-central-maven-snapshots" at "https://central.sonatype.com/repository/maven-snapshots"
 </code></pre>
 <p>リポジトリとして追加すれば、sbt はローカルの Maven リポジトリを検索できる:</p>
 <pre><code class="language-scala">resolvers += Resolver.mavenLocal
@@ -317,8 +317,8 @@ See [Resolvers][Resolvers] for details on defining other types of repositories.
 -->
 <h4 id="デフォルトのリゾルバを上書きする"><a class="header" href="#デフォルトのリゾルバを上書きする">デフォルトのリゾルバを上書きする</a></h4>
 <p><code>resolvers</code> は追加のインラインユーザーリゾルバを設定する。デフォルトでは、<code>sbt</code> はこれらのリゾルバとデフォルトリポジトリ（Maven Central とローカル Ivy リポジトリ）を組み合わせて <code>externalResolvers</code> を形成する。リポジトリをより細かく制御するには、<code>externalResolvers</code> を直接設定する。通常のデフォルトに加えてリポジトリを指定するだけの場合は、<code>resolvers</code> を設定する。</p>
-<p>例えば、デフォルトのリポジトリに加えて Sonatype OSS Snapshots リポジトリを使用するには、</p>
-<pre><code class="language-scala">resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+<p>例えば、デフォルトのリポジトリに加えて Sonatype Central snapshots リポジトリを使用するには、</p>
+<pre><code class="language-scala">resolvers += Resolver.sonatypeCentralSnapshots
 </code></pre>
 <p>ローカルリポジトリを使用し、Maven Central は使用しない場合:</p>
 <pre><code class="language-scala">externalResolvers := Resolver.combineDefaultResolvers(resolvers.value.toVector, mavenCentral = false)
