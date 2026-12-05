@@ -239,14 +239,13 @@ import Keys.*
 
 object BootstrapPlugin extends AutoPlugin:
   override lazy val requires = sbt.plugins.JvmPlugin
+  override lazy val trigger = allRequirements
 
   lazy val bootstrapCs = project
     .settings(
       scalaVersion := "2.12.21",
       libraryDependencies += "io.get-coursier" %% "coursier-cli" % "2.1.14",
       Compile / run / mainClass := Some("coursier.cli.Coursier"),
-      // sbt 2.x のみに適用される
-      clientSide := false,
     )
 
   override lazy val extraProjects = Vector(bootstrapCs)
@@ -256,7 +255,7 @@ end BootstrapPlugin
 </code></pre>
 </li>
 <li>
-<p>コマンドライン引数を表すセッティングと、合成サブプロジェクトの <code>run</code> タスクを呼び出す動的タスクを定義する。</p>
+<p>コマンドライン引数を表すセッティングと、合成サブプロジェクトの <code>fgRun</code> タスクを呼び出す動的タスクを定義する。<code>run</code> とは異なり、<code>fgRun</code> は sbtn 経由でも常に sbt server 上で実行され、アプリが終了するまで待つ。</p>
 </li>
 </ol>
 <div id="admonition-projectbootstrappluginscala" class="admonition admonish-example" role="note" aria-labelledby="admonition-projectbootstrappluginscala-title">
@@ -274,6 +273,7 @@ import Keys.*
 
 object BootstrapPlugin extends AutoPlugin:
   override lazy val requires = sbt.plugins.JvmPlugin
+  override lazy val trigger = allRequirements
 
   object autoImport:
     val packageBootstrap = taskKey[HashedVirtualFileRef]("packageBootstrap")
@@ -287,8 +287,6 @@ object BootstrapPlugin extends AutoPlugin:
       scalaVersion := "2.12.21",
       libraryDependencies += "io.get-coursier" %% "coursier-cli" % "2.1.14",
       Compile / run / mainClass := Some("coursier.cli.Coursier"),
-      // applicable to sbt 2.x only
-      clientSide := false,
     )
 
   override lazy val extraProjects = Vector(bootstrapCs)
@@ -315,7 +313,7 @@ object BootstrapPlugin extends AutoPlugin:
         val outVf: HashedVirtualFileRef = c.toVirtualFile(out.toPath())
         IO.createDirectory(out.getParentFile())
         // phase 3
-        (bootstrapCs / Compile / run)
+        (bootstrapCs / Compile / fgRun)
           .toTask(args.mkString(" ", " ", ""))
           .map(_ =&gt; outVf)
       }).value
@@ -333,11 +331,8 @@ end BootstrapPlugin
 <a class="admonition-anchor-link" href="#admonition-note-1"></a>
 </div>
 <div>
-<p>コマンドライン・アプリが <code>sys.exit(1)</code> を呼び出す場合、<code>run</code> をフォークする必要がある:</p>
-<pre><code class="language-scala">// sbtn のデフォルト値
-clientSide := true,
-// sbt --server の場合
-Compile / run / fork := true,
+<p>コマンドライン・アプリが <code>sys.exit(1)</code> を呼び出す場合、<code>fgRun</code> をフォークする必要がある:</p>
+<pre><code class="language-scala">Compile / run / fork := true,
 </code></pre>
 </div>
 </div>

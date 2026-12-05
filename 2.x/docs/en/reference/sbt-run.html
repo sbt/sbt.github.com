@@ -213,18 +213,45 @@
                     <main>
                         <h1 id="sbt-run"><a class="header" href="#sbt-run">sbt run</a></h1>
 <h2 id="synopsis"><a class="header" href="#synopsis">Synopsis</a></h2>
-<p><code>sbt</code> [<em>query</em> / ] <code>run</code> [<em>args</em>]</p>
+<p><code>sbt</code> [<em>query</em> / ] <code>run</code> [<em>args</em>]<br>
+<code>sbt</code> [<em>query</em> / ] <code>runMain</code> [<em>args</em>]<br>
+<code>sbt</code> [<em>query</em> / ] <code>fgRun</code> [<em>args</em>]<br>
+<code>sbt</code> [<em>query</em> / ] <code>fgRunMain</code> [<em>args</em>]</p>
 <h2 id="description"><a class="header" href="#description">Description</a></h2>
-<p>The <code>run</code> task provides a means for running the user program.</p>
+<p>The run family of tasks provide means for running the user program.</p>
+<ul>
+<li>The <code>run</code> task runs user program, by default on client-side</li>
+<li>The <code>runMain</code> task runs using the main class specified as the first argument, by default on client-side</li>
+<li>The <code>fgRun</code> task runs user program on server-side</li>
+<li>The <code>fgRunMain</code> task runs using the main class specified as the first argument, on server-side</li>
+</ul>
+<h3 id="client-side-run"><a class="header" href="#client-side-run">Client-side run</a></h3>
 <p>In sbt 1.x and earlier, <code>run</code> task ran the user program in the same Java virtual machine (JVM) as the sbt server. sbt 2.x implements <em>client-side run</em>: the <code>run</code> task creates a sandbox environment that contains the program, sends the information back to sbtn, and sbtn launches the user program in a fresh JVM.</p>
-<h3 id="motivations"><a class="header" href="#motivations">Motivations</a></h3>
 <p>There are several motivations for the client-side run.</p>
 <ol>
 <li><strong>sys.exit support</strong>. User code can call <code>sys.exit</code>, which normally shuts down the JVM.
 In sbt 1.x, we needed to trap these <code>sys.exit</code> calls to prevent <code>run</code> from shutting down the sbt session, using the JDK SecurityManager; however, TrapExit was dropped in sbt 1.6.0 (2021) since JDK 17 deprecated SecurityManager feature. Because client-side run runs the user program in its own JVM, it can call <code>sys.exit</code>.</li>
 <li><strong>Isolation</strong>. User code can also start threads, or otherwise allocate resources that can be left running after the main method returns. Running user code in a separate JVM gives isolation between the sbt server and the user code.</li>
-<li><strong>sbt server availability</strong>. Since the program will run outside of the sbt server, it can become available to the more requests by other clients, for example test or IDE integration.</li>
+<li><strong>sbt server availability</strong>. Since the program will run outside of the sbt server, it can become available to more requests by other clients, for example test or IDE integration.</li>
 </ol>
+<h3 id="using-run-from-a-task"><a class="header" href="#using-run-from-a-task">Using run from a task</a></h3>
+<p>Tooling and plugin authors can also use the run task to delegate the task functionality to an existing CLI program. This is a useful technique described in the <a href="../recipes/plugin-isolation.html">Isolate plugin classpath</a> recipe.</p>
+<p>Note that in sbt 2.x <code>run</code> and <code>runMain</code> return immediately with the <code>ClientJobParams</code> when <code>clientSide</code> is true, so the plugin should use <code>fgRun</code> or <code>fgRunMain</code> instead:</p>
+<pre><code class="language-scala">// BAD
+somethingTask := Def.uncached {
+  (Def.taskDyn {
+    // does not work in sbt 2.x
+    (foo / Compile / runMain).toTask(s" example.ExampleApp args")
+  }).value
+}
+
+// GOOD
+somethingTask := Def.uncached {
+  (Def.taskDyn {
+    (foo / Compile / fgRunMain).toTask(s" example.ExampleApp args")
+  }).value
+}
+</code></pre>
 
                     </main>
 

@@ -213,17 +213,41 @@
                     <main>
                         <h1 id="sbt-run"><a class="header" href="#sbt-run">sbt run</a></h1>
 <h2 id="概要"><a class="header" href="#概要">概要</a></h2>
-<p><code>sbt</code> [<em>query</em> / ] <code>run</code> [<em>args</em>]</p>
+<p><code>sbt</code> [<em>query</em> / ] <code>run</code> [<em>args</em>]<br> <code>sbt</code> [<em>query</em> / ] <code>runMain</code> [<em>args</em>]<br> <code>sbt</code> [<em>query</em> / ] <code>fgRun</code> [<em>args</em>]<br> <code>sbt</code> [<em>query</em> / ] <code>fgRunMain</code> [<em>args</em>]</p>
 <h2 id="説明"><a class="header" href="#説明">説明</a></h2>
-<p><code>run</code> タスクはユーザープログラムを実行する手段を提供する。</p>
+<p>run 系のタスクはユーザープログラムを実行する手段を提供する。</p>
+<ul>
+<li><code>run</code> タスクはユーザープログラムを実行する。デフォルトではクライアントサイドで実行される</li>
+<li><code>runMain</code> タスクは第一引数で指定されたメインクラスを使って実行する。デフォルトではクライアントサイドで実行される</li>
+<li><code>fgRun</code> タスクはユーザープログラムをサーバーサイドで実行する</li>
+<li><code>fgRunMain</code> タスクは第一引数で指定されたメインクラスを使って、サーバーサイドで実行する</li>
+</ul>
+<h3 id="クライアントサイド-run"><a class="header" href="#クライアントサイド-run">クライアントサイド run</a></h3>
 <p>sbt 1.x 以前では、<code>run</code> タスクはユーザープログラムを sbt server と同じ Java 仮想マシン (JVM) 上で実行していた。sbt 2.x では<strong>クライアントサイド run</strong>を実装している。<code>run</code> タスクはプログラムを含むサンドボックス環境を作成し、情報を sbtn に送り返す。ユーザープログラムは、sbtn が起動する新しい JVM 内で実行されるという仕組みだ。</p>
-<h3 id="特長"><a class="header" href="#特長">特長</a></h3>
 <p>クライアントサイド run にはいくつかの特長がある。</p>
 <ol>
 <li><strong>sys.exit のサポート</strong>。ユーザーコードは <code>sys.exit</code> を呼び出せる。通常これは JVM をシャットダウンする。sbt 1.x では、JDK の SecurityManager を使ってこれらの <code>sys.exit</code> 呼び出しをトラップし、<code>run</code> が sbt セッションをシャットダウンするのを防ぐ必要があった。しかし JDK 17 で SecurityManager が非推奨になったため、TrapExit は sbt 1.6.0 (2021) で削除された。クライアントサイド run はユーザープログラムを専用の JVM で実行するため、<code>sys.exit</code> を呼び出せる。</li>
 <li><strong>分離</strong>。ユーザーコードはスレッドを開始したり、main メソッドが戻った後も動作し続けるリソースを割り当てたりできる。別の JVM でユーザーコードを実行することで、sbt server とユーザーコードの間の分離が得られる。</li>
 <li><strong>sbt server の可用性</strong>。プログラムは sbt server の外で実行されるため、テストや IDE 連携など、他のクライアントからのより多くのリクエストに対応できる。</li>
 </ol>
+<h3 id="タスクから-run-を使う場合の留意点"><a class="header" href="#タスクから-run-を使う場合の留意点">タスクから run を使う場合の留意点</a></h3>
+<p>ツールやプラグインの作者は、run タスクを使ってタスクの機能を既存の CLI プログラムに委譲することもできる。これは<a href="../recipes/plugin-isolation.html">プラグイン・クラスパスの隔離</a>レシピで解説されている便利なテクニックだ。</p>
+<p>sbt 2.x では、<code>clientSide</code> が true の場合、<code>run</code> と <code>runMain</code> は <code>ClientJobParams</code> を返してすぐに戻るため、プラグインでは代わりに <code>fgRun</code> か <code>fgRunMain</code> を使うべきだ:</p>
+<pre><code class="language-scala">// BAD
+somethingTask := Def.uncached {
+  (Def.taskDyn {
+    // does not work in sbt 2.x
+    (foo / Compile / runMain).toTask(s" example.ExampleApp args")
+  }).value
+}
+
+// GOOD
+somethingTask := Def.uncached {
+  (Def.taskDyn {
+    (foo / Compile / fgRunMain).toTask(s" example.ExampleApp args")
+  }).value
+}
+</code></pre>
 
                     </main>
 
